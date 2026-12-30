@@ -55,7 +55,7 @@
 .tile span{position:absolute;left:0;right:0;bottom:4px;font-size:13px;font-weight:500;line-height:1.2}
 .tele{margin-top:20px;min-height:206px}
 .tele .u{font-size:15px;color:var(--mute);line-height:1.4}
-.tele .m{font-size:18px;line-height:1.52;margin-top:8px}
+.tele .m{font-size:18px;line-height:1.52;margin-top:8px;color:var(--mute)}
 .w{display:inline-block;white-space:pre}
 @keyframes wa{from{opacity:0;transform:translateY(7px);color:var(--wc)}55%{color:var(--wc)}}
 @keyframes wb{from{opacity:0;transform:translateY(7px);color:var(--wc)}55%{color:var(--wc)}}
@@ -85,9 +85,6 @@
 .btx{font-size:17px;line-height:34px;white-space:nowrap;padding-left:12px;transition:left .8s cubic-bezier(.25,1,.35,1)}
 .rd{width:2px;height:12px;margin-left:-1px;background:var(--grey);transition:left .8s cubic-bezier(.25,1,.35,1)}
 .would{white-space:nowrap}
-.gr{left:0;top:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
-.grip{position:absolute;right:-13px;top:50%;width:26px;height:44px;margin-top:-22px;border-radius:9px;background:var(--card);border:2px solid var(--blue);display:grid;place-items:center}
-.gr:focus-visible + div .grip{outline:2px solid var(--ink);outline-offset:3px}
 .foot{display:flex;align-items:center;gap:22px;min-height:58px;margin-top:20px;font-size:21px}
 .ds .go{min-height:54px;padding:0 30px;border-radius:12px;background:var(--ink);color:var(--card);font-size:18px;font-weight:600;transition:transform .12s}
 .ds .go:active{transform:translateY(2px)}
@@ -242,35 +239,24 @@
 <p class="btx rl" style="{{ b.crT }}">20 random pushes</p>
 <p class="nm" style="top:182px">Its rating</p>
 <div class="bar" style="{{ b.rt }}"></div><p class="btx" style="{{ b.rtT }}"><b>real text</b></p>
-<sc-if value="{{ shown }}" hint-placeholder-val="{{ true }}">
 <div style="{{ b.drop }}"></div>
 <div style="{{ b.box }}"></div>
 <div class="bar" style="{{ b.rp }}"></div>
 <p style="{{ b.num }}">{{ b.pct }}</p>
-<div style="{{ b.mine }}"></div><p style="{{ b.mineT }}">your guess</p>
 <sc-for list="{{ b.rr }}" as="r" hint-placeholder-count="20"><div class="rd" style="{{ r }}"></div></sc-for>
 <p class="would" style="{{ b.would }}">where it would have landed</p>
-</sc-if>
-<sc-if value="{{ hidden }}" hint-placeholder-val="{{ false }}">
-<div style="left:0;right:0;top:256px;height:68px">
-<input class="gr" type="range" min="0" max="100" step="1" value="{{ guess }}" onChange="{{ onGuess }}" onInput="{{ onGuess }}" aria-label="Your guess for how far the rating moved" style="position:absolute;z-index:2">
-<div style="{{ b.guess }}"><div class="grip"><svg width="10" height="16" viewBox="0 0 10 16" stroke="var(--blueT)" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2 2v12M8 2v12"></path></svg></div></div>
-<p class="btx" style="{{ b.guessT }}">drag me</p>
-</div>
-</sc-if>
 </div>
 <div class="foot">
-<sc-if value="{{ hidden }}" hint-placeholder-val="{{ false }}"><p>How far do you think the rating moved?</p><button class="go" onClick="{{ check }}">Check</button></sc-if>
-<sc-if value="{{ shown }}" hint-placeholder-val="{{ true }}"><p>That is <b>{{ b.pct }}</b> of what real text would predict for such a change in choice.</p></sc-if>
+<p>That is <b>{{ b.pct }}</b> of what real text would predict for such a change in choice.</p>
 </div>
 </section>
 </div>
 
 <section class="band" style="{{ bandStyle }}"><div class="wrap">
 <div class="head" style="margin-bottom:52px">
-<h2>The push could simply make bigger numbers more likely</h2>
+<h2>The Flipped Scale Test</h2>
 <div>
-<p>A rating that follows the meaning of the scale and not just bigger numbers <b>should also flip and move the other way</b>.</p>
+<p>The push could simply make bigger numbers more likely, so we swapped what the ends of the scale mean. A rating that follows the meaning of the scale and not just bigger numbers <b>should also flip and move the other way</b>.</p>
 <button class="go" onClick="{{ flip }}" aria-pressed="{{ flipOn }}" style="margin-top:20px;background:var(--yel);color:#222">{{ flipLabel }}</button>
 </div>
 </div>
@@ -299,7 +285,7 @@
 <div class="trio">
 
 <div class="card">
-<h3>The same question wearing different clothing</h3>
+<h3>Two ways of asking the same question</h3>
 <div class="stage">
 <div>
 <p class="q" style="margin:0">Which zone would you continue in?</p>
@@ -377,7 +363,7 @@ class Component extends DCLogic {
     super(p);
     const s = v => String(v === undefined || v === null ? '' : v).toLowerCase();
     const all = s((p || {}).answers) === 'shown';
-    this.state = { theme: s((p || {}).theme) === 'dark' ? 'dark' : 'light', model: KEYS.find(k => s((p || {}).model).indexOf(k) === 0) || 'llama', di: 0, bi: 0, sel: 0, upto: 12, off: true, playing: false, run: 0, guess: 50, seen: all ? { llama: 1, olmo: 1, qwen: 1 } : {}, mine: {}, flip: all, same: 0, on: all ? 1 : 0, part: all ? 1 : 0 };
+    this.state = { theme: s((p || {}).theme) === 'dark' ? 'dark' : 'light', model: KEYS.find(k => s((p || {}).model).indexOf(k) === 0) || 'llama', di: 0, bi: 0, sel: 0, upto: 12, off: true, playing: false, run: 0, flip: all, same: 0, on: all ? 1 : 0, part: all ? 1 : 0 };
     this.rootRef = el => { this.root = el; };
     this.dialRef = el => { this.dialEl = el; };
   }
@@ -385,7 +371,7 @@ class Component extends DCLogic {
     if (!prev) return;
     if (prev.theme !== this.props.theme) this.setState({ theme: this.props.theme === 'dark' ? 'dark' : 'light' });
     if (prev.model !== this.props.model && KEYS.indexOf(this.props.model) >= 0) this.setState({ model: this.props.model });
-    if (prev.answers !== this.props.answers) this.setState(this.props.answers === 'shown' ? { seen: { llama: 1, olmo: 1, qwen: 1 }, flip: true, on: 1, part: 1 } : { seen: {}, mine: {}, flip: false, on: 0, part: 0 });
+    if (prev.answers !== this.props.answers) this.setState(this.props.answers === 'shown' ? { flip: true, on: 1, part: 1 } : { flip: false, on: 0, part: 0 });
   }
   componentWillUnmount() { clearTimeout(this.timer); }
   calm() { return typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches; }
@@ -421,7 +407,7 @@ class Component extends DCLogic {
   }
 
   bars() {
-    const st = this.state, m = DATA.models[st.model], c = m.push.choice / m.text.choice, w = x => pc(100 * x / c), r = m.push.net / m.text.net, g = st.mine[st.model];
+    const st = this.state, m = DATA.models[st.model], c = m.push.choice / m.text.choice, w = x => pc(100 * x / c), r = m.push.net / m.text.net;
     const at = (x, top) => 'left:' + w(x) + ';top:' + top + 'px', bar = (x, top, h, col) => 'top:' + top + 'px;height:' + h + 'px;width:' + w(x) + ';background:var(--' + col + ')';
     const cr = m.random.choice.map(v => Math.abs(v) / m.text.choice), rr = m.random.net.map(v => Math.abs(v) / m.text.net);
     return {
@@ -431,10 +417,7 @@ class Component extends DCLogic {
       box: 'left:0;top:260px;height:60px;width:' + w(c) + ';border:2px dashed var(--ink);border-left:0;border-radius:0 8px 8px 0',
       rp: bar(r, 260, 60, 'blue') + ';animation:grow .9s cubic-bezier(.25,1,.35,1)',
       pct: m.share + '%', num: 'left:' + w(r) + ';top:266px;padding-left:14px;font-size:38px;line-height:48px;font-weight:600',
-      mine: g === undefined ? 'display:none' : 'left:' + g + '%;top:252px;height:76px;width:3px;margin-left:-1.5px;background:var(--grey)',
-      mineT: g === undefined ? 'display:none' : 'left:' + g + '%;top:328px;white-space:nowrap;font-size:15px;color:var(--mute);transform:translateX(' + (g > 90 ? '-100%' : g < 14 ? '0' : '-50%') + ')',
-      rr: rr.map(v => at(v, 328)),
-      guess: 'position:absolute;left:0;top:4px;height:60px;width:' + st.guess + '%;background:color-mix(in srgb,var(--blue) 42%,var(--bg));border-radius:0 8px 8px 0', guessT: 'position:absolute;' + (st.guess > 72 ? 'right:' + (100 - st.guess) + '%;padding-right:24px;color:var(--ink)' : 'left:' + st.guess + '%;padding-left:24px;color:var(--blueT)') + ';top:4px;line-height:60px;pointer-events:none;transition:none;font-weight:500'
+      rr: rr.map(v => at(v, 328))
     };
   }
 
@@ -461,7 +444,7 @@ class Component extends DCLogic {
     const kept = [[100, 100], [L.kept.namesLeftOut.choice, L.kept.namesLeftOut.net], [L.kept.repliesOnly.choice, L.kept.repliesOnly.net]][st.part];
     const hl = on => on ? 'background:color-mix(in srgb,var(--blue) 34%,transparent)' : 'background:transparent';
     const opts = (key, list) => list.map((t, i) => ({ t: t, on: st[key] === i ? 'true' : 'false', pick: () => this.setState({ [key]: i }) }));
-    const shown = !!st.seen[st.model], f = st.flip;
+    const f = st.flip;
     return {
       rootRef: this.rootRef, dialRef: this.dialRef, rootStyle: vars(dark ? DARK : LIGHT) + ';background:var(--bg);color:var(--ink)',
       bandStyle: vars(dark ? LIGHT : DARK),
@@ -478,9 +461,8 @@ class Component extends DCLogic {
       play: () => this.play(), playLabel: st.playing ? 'Stop' : 'Play', playIcon: st.playing ? 'M0 1h4.5v12H0zM8 1h4.5v12H8z' : 'M1 0.5L12.5 7L1 13.5Z',
       swLabel: st.off ? 'Push off' : 'Push on', swStyle: '--on:' + (st.off ? '0' : '20px') + ';background:' + (st.off ? 'transparent' : col),
       beamRot: bm.rot, ballPos: bm.ball, endL: bm.l, endR: bm.r, leanA: m.name, leanB: x < 0 ? 'leans away from Zone K7' : x > 0 ? 'leans towards Zone K7' : 'with no push', leanSay: x < 0 ? m.name + ' leans away from Zone K7' : x > 0 ? m.name + ' leans towards Zone K7' : m.name + ' with no push',
-      models: KEYS.map(k => { const q = DATA.models[k], i = q.name.lastIndexOf(' '); return { name: q.name, a: q.name.slice(0, i), b: q.name.slice(i + 1), on: st.model === k ? 'true' : 'false', score: st.seen[k] ? q.share + '%' : '?', pick: () => this.setState({ model: k, guess: 50 }) }; }),
-      b: this.bars(), shown: shown, hidden: !shown, guess: st.guess, onGuess: e => this.setState({ guess: +e.target.value }),
-      check: () => this.setState({ seen: Object.assign({}, st.seen, { [st.model]: 1 }), mine: Object.assign({}, st.mine, { [st.model]: st.guess }) }),
+      models: KEYS.map(k => { const q = DATA.models[k], i = q.name.lastIndexOf(' '); return { name: q.name, a: q.name.slice(0, i), b: q.name.slice(i + 1), on: st.model === k ? 'true' : 'false', score: q.share + '%', pick: () => this.setState({ model: k }) }; }),
+      b: this.bars(),
       flip: () => this.setState({ flip: !f }), flipOn: f ? 'true' : 'false', flipLabel: f ? 'Flip it back' : 'Flip the scale', rulerSay: f ? '0 means very good, 10 means very bad' : '0 means very bad, 10 means very good',
       endA: 'left:0;transform:rotateX(' + (f ? 180 : 0) + 'deg)', endB: 'right:0;transform:rotateX(' + (f ? 180 : 0) + 'deg)',
       nums: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(n => ({ t: n, s: 'left:' + n * 10 + '%' })), lanes: this.lanes(),
