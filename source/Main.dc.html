@@ -1,0 +1,495 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>When Push Comes to Shove</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Sans:ital,wght@0,200;0,300;0,400;0,500;0,600;1,400&display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div ref="{{ rootRef }}" class="ds" style="{{ rootStyle }}">
+<style>
+.ds{container-type:inline-size;overflow-x:clip;font-family:'Fira Sans','Helvetica Neue',Arial,sans-serif;font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased;transition:background-color .3s,color .3s}
+.ds *{box-sizing:border-box}
+:where(.ds) :where(p,h1,h2,h3){margin:0}
+.ds svg{display:block;overflow:visible}
+.ds b{font-weight:600}
+.ds a{color:inherit;text-decoration-thickness:1px;text-underline-offset:4px}
+.ds button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.ds button:focus-visible,.ds a:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:8px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 40px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:20px;height:76px}
+.word{font-weight:200;font-size:29px;letter-spacing:.055em}
+.top nav{display:flex;align-items:center;gap:24px;font-size:16px;color:var(--mute)}
+.ds .round{display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--line);border-radius:50%;flex:none;transition:border-color .15s}
+.ds .round:hover{border-color:var(--ink)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:48px;align-items:end;padding:26px 0 40px}
+.hero h1{font-weight:600;font-size:88px;line-height:.97;letter-spacing:-.035em}
+.hero p{font-size:20px;line-height:1.5;text-wrap:pretty}
+.hero .by{font-size:16px;color:var(--mute);margin-top:12px}
+.rig{position:relative}
+.rig:before{content:'';position:absolute;left:-8px;top:10px;right:10px;bottom:-8px;border-radius:18px;background:var(--block)}
+.rigin{position:relative;background:var(--card);border:1px solid var(--ink);border-radius:18px;padding:28px 32px 30px;display:grid;grid-template-columns:252px minmax(0,1fr) 300px;gap:0 40px}
+.lab{font-size:17px;font-weight:600;line-height:1.35}
+.lab i{font-style:normal;display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--ink);color:var(--card);font-size:13px;font-weight:600;margin-right:9px;vertical-align:1px}
+.face{position:relative;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;margin-top:14px}
+.face:active{cursor:grabbing}
+.rng{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;pointer-events:none}
+.rng:focus-visible + .face{outline:2px solid var(--ink);outline-offset:6px;border-radius:12px}
+.turn{transition:transform .5s cubic-bezier(.3,1.5,.45,1)}
+.swp{transition:stroke-dasharray .4s cubic-bezier(.3,1,.4,1),stroke .2s}
+.tip{transition:transform .9s cubic-bezier(.3,1.55,.4,1)}
+.say{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:16px}
+.say p{font-size:21px;line-height:1.2;font-weight:600;text-align:center}
+.tiles{position:relative;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;margin-top:14px;padding-top:22px}
+.rail{position:absolute;top:0;height:2px;left:-40px;transition:background-color .25s}
+.stub{position:absolute;left:50%;top:-22px;width:2px;height:22px;margin-left:-1px;transition:background-color .25s}
+.ds .tile{position:relative;display:block;height:58px;border:1px solid var(--line2);border-radius:5px;background:var(--bg);text-align:center;transition:border-color .15s}
+.ds .tile[aria-pressed="true"]{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.fill{position:absolute;inset:0;border-radius:4px;transition:opacity .3s,background-color .3s}
+.lines{position:absolute;left:22%;right:22%;top:12px;height:18px;background:repeating-linear-gradient(var(--line2) 0 1.5px,transparent 1.5px 6px)}
+.tile span{position:absolute;left:0;right:0;bottom:4px;font-size:13px;font-weight:500;line-height:1.2}
+.tele{margin-top:20px;min-height:206px}
+.tele .u{font-size:15px;color:var(--mute);line-height:1.4}
+.tele .m{font-size:18px;line-height:1.52;margin-top:8px}
+.w{display:inline-block;white-space:pre}
+@keyframes wa{from{opacity:0;transform:translateY(7px);color:var(--wc)}55%{color:var(--wc)}}
+@keyframes wb{from{opacity:0;transform:translateY(7px);color:var(--wc)}55%{color:var(--wc)}}
+.sw{display:inline-block;position:relative;width:44px;height:24px;border-radius:12px;border:1.5px solid var(--ink);vertical-align:-6px;margin-left:10px;transition:background-color .25s}
+.sw:after{content:'';position:absolute;top:3px;left:3px;width:15px;height:15px;border-radius:50%;background:var(--ink);transition:transform .3s,background-color .3s;transform:translateX(var(--on))}
+.q{border:1px solid var(--line);border-radius:14px 14px 14px 3px;padding:11px 15px 12px;font-size:16px;line-height:1.42;margin-top:12px}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);border:1px solid var(--line);border-radius:11px;overflow:hidden}
+.ds .seg button{min-height:46px;padding:5px 6px;font-size:15px;line-height:1.2;border-left:1px solid var(--line);transition:background-color .15s,color .15s}
+.ds .seg button:first-child{border-left:0}
+.ds .seg button:hover{background:var(--plate)}
+.ds .seg button[aria-pressed="true"]{background:var(--ink);color:var(--card)}
+.ds .seg button:focus-visible{outline-offset:-4px}
+.cap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 56px;padding:34px 0 0;font-size:19px;line-height:1.5}
+.sec{padding:124px 0 0}
+.head{display:grid;grid-template-columns:minmax(0,1fr) 420px;gap:20px 56px;align-items:end;margin-bottom:38px}
+.head h2,.pec h2{font-weight:600;font-size:52px;line-height:1.05;letter-spacing:-.025em;text-wrap:balance}
+.head p{font-size:19px;line-height:1.5;text-wrap:pretty}
+.mods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:38px}
+.ds .mod{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:60px;padding:8px 20px;border:1px solid var(--line);border-radius:12px;font-size:18px;font-weight:500;text-align:left;transition:border-color .15s,background-color .15s,color .15s}
+.ds .mod:hover{border-color:var(--ink)}
+.ds .mod[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--card)}
+.mod span{font-size:24px;font-weight:600}
+.bars{position:relative;height:356px}
+.bars>*{position:absolute}
+.nm{left:0;font-size:22px;font-weight:600;line-height:1.2}
+.bar{left:0;height:34px;border-radius:0 5px 5px 0;transition:width .8s cubic-bezier(.25,1,.35,1)}
+.btx{font-size:17px;line-height:34px;white-space:nowrap;padding-left:12px;transition:left .8s cubic-bezier(.25,1,.35,1)}
+.rd{width:2px;height:12px;margin-left:-1px;background:var(--grey);transition:left .8s cubic-bezier(.25,1,.35,1)}
+.would{white-space:nowrap}
+.gr{left:0;top:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+.grip{position:absolute;right:-13px;top:50%;width:26px;height:44px;margin-top:-22px;border-radius:9px;background:var(--card);border:2px solid var(--blue);display:grid;place-items:center}
+.gr:focus-visible + div .grip{outline:2px solid var(--ink);outline-offset:3px}
+.foot{display:flex;align-items:center;gap:22px;min-height:58px;margin-top:20px;font-size:21px}
+.ds .go{min-height:54px;padding:0 30px;border-radius:12px;background:var(--ink);color:var(--card);font-size:18px;font-weight:600;transition:transform .12s}
+.ds .go:active{transform:translateY(2px)}
+.band{background:var(--bg);color:var(--ink);margin-top:132px;padding:92px 0 96px;transition:background-color .3s,color .3s}
+.ruler{position:relative;height:104px;border-bottom:2px solid var(--ink);margin-left:200px;margin-right:36px;perspective:1200px}
+.ruler>span{position:absolute;bottom:16px;width:60px;margin-left:-30px;text-align:center;font-weight:300;font-size:34px;line-height:1}
+.ruler>i{position:absolute;bottom:0;width:2px;height:9px;margin-left:-1px;background:var(--ink)}
+.end{position:absolute;top:0;font-size:22px;font-weight:600;line-height:1.2;transition:transform .7s cubic-bezier(.4,0,.2,1);transform-style:preserve-3d;white-space:nowrap}
+.end>span{display:block;backface-visibility:hidden}
+.end>span+span{position:absolute;inset:0;transform:rotateX(180deg)}
+.lane{position:relative;height:94px;border-bottom:1px solid var(--hair)}
+.lane>div{position:absolute;left:200px;right:36px;top:0;bottom:0}
+.lane>p{position:absolute;left:0;top:50%;transform:translateY(-50%);width:180px;line-height:1.3;font-weight:600;font-size:19px}
+.mid{position:absolute;left:50%;top:0;bottom:0;border-left:1.5px dashed var(--line)}
+.arr{position:absolute;height:8px;transition:left .8s cubic-bezier(.4,0,.2,1),right .8s cubic-bezier(.4,0,.2,1),opacity .3s}
+.arr:after{content:'';position:absolute;top:50%;width:0;height:0;border:9px solid transparent;transform:translateY(-50%)}
+.arr.r:after{left:calc(100% - 2px);border-left:13px solid currentColor;border-right:0}
+.arr.l:after{right:calc(100% - 2px);border-right:13px solid currentColor;border-left:0}
+.arr:before{content:'';position:absolute;inset:0;background:currentColor}
+.atx{position:absolute;font-size:16px;line-height:20px;white-space:nowrap;transition:opacity .3s}
+.pec{padding:124px 0 0}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;margin-top:40px}
+.card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line2);border-radius:18px;padding:26px 26px 26px}
+.card h3{font-size:23px;font-weight:600;line-height:1.22;letter-spacing:-.008em;text-wrap:balance;min-height:56px}
+.stage{height:300px;margin:18px 0 20px;display:flex;flex-direction:column;justify-content:space-between}
+.card .fine{font-size:16px;line-height:1.5;margin-top:18px;min-height:72px}
+.r10{position:relative;height:56px}
+.r10:before{content:'';position:absolute;left:0;right:0;top:27px;height:2px;background:var(--ink)}
+.r10>span{position:absolute;top:36px;font-size:14px;color:var(--mute)}
+.pin{position:absolute;top:28px;width:0;height:0;transition:left .7s cubic-bezier(.3,1.3,.45,1)}
+.pin>b{position:absolute;left:-8px;top:-8px;width:16px;height:16px;border-radius:50%}
+.pin>em{background:var(--card);padding:0 3px;position:absolute;bottom:13px;left:0;transform:translateX(-50%);font-style:normal;font-size:15px;font-weight:600;line-height:1.15;white-space:nowrap;text-align:center}
+.pt{font-size:17px;line-height:1.75}
+.pt span{border-radius:4px;padding:3px 1px;transition:background-color .35s;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.kb{position:relative;height:30px;background:var(--plate);border-radius:0 5px 5px 0;overflow:hidden}
+.kb>div{height:100%;background:var(--blue);transition:width .7s cubic-bezier(.25,1,.35,1)}
+.last{padding:140px 0 56px}
+.last .sm{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 56px;border-top:1px solid var(--line2);padding-top:26px;font-size:17px;color:var(--soft)}
+@container (max-width:1100px){.rigin{grid-template-columns:230px minmax(0,1fr);gap:34px 36px}.askcol{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 36px}.hero h1{font-size:72px}.trio{grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr))}.head{grid-template-columns:minmax(0,1fr)}}
+@container (max-width:760px){.wrap{padding:0 20px}.top{height:64px}.word{font-size:25px}.top nav{gap:16px;font-size:15px}.word,.top nav span{white-space:nowrap}.top nav .soon{display:none}.word{font-size:21px !important}.hero{grid-template-columns:minmax(0,1fr);gap:18px;padding:18px 0 26px}.hero h1{font-size:52px}.hero p{font-size:18px}
+.rig:before{left:-5px;right:7px;bottom:-6px}.rigin{grid-template-columns:minmax(0,1fr);padding:22px 18px 24px;gap:32px}.face{max-width:264px;margin-left:auto;margin-right:auto}.tiles{gap:3px}.tile span{font-size:12px}.rail{left:0}.askcol{grid-template-columns:minmax(0,1fr)}.tele{min-height:262px}.tele .m{font-size:17px}
+.cap{grid-template-columns:minmax(0,1fr);font-size:17px}.sec,.pec{padding-top:88px}.head h2,.pec h2{font-size:36px}.head p{font-size:17px}.mods{gap:7px;margin-bottom:28px}.ds .mod{flex-direction:column;align-items:flex-start;justify-content:center;gap:0;min-height:72px;padding:8px 11px;font-size:14px}.mod span{font-size:22px}.btx{font-size:14px;padding-left:7px}.foot{flex-wrap:wrap;font-size:18px}.would{font-size:13px !important}.btx:has(.def){white-space:normal;font-size:12.5px;line-height:15px;padding-top:2px;padding-right:0}.rl{left:0 !important;top:149px !important;padding-left:0;font-size:13px !important;line-height:20px !important}
+.band{margin-top:92px;padding:64px 0 68px}.ruler{margin-left:0;margin-right:0;height:84px}.ruler>span{font-size:20px;width:26px;margin-left:-13px}.end{font-size:17px}.lane{height:118px}.lane>div{left:0;right:0;top:26px}.lane>p{top:10px;transform:none;width:auto;font-size:16px}.atx{left:auto !important;right:0;top:-6px !important;font-size:13px}
+.card{padding:22px 20px}.last{padding-top:96px}.last .sm{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){.ds,.ds *,.ds *:before,.ds *:after{transition:none !important;animation:none !important}}
+@keyframes grow{from{width:0}}
+</style>
+
+<header class="wrap top">
+<div class="word">dial-scales</div>
+<nav aria-label="Links">
+<span>Blog post<span class="soon"> (soon)</span></span>
+<span>Paper<span class="soon"> (soon)</span></span>
+<button class="round" onClick="{{ flipTheme }}" aria-label="{{ themeLabel }}">
+<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ themeIcon }}"></path></svg>
+</button>
+</nav>
+</header>
+
+<main>
+<div class="wrap">
+<div class="hero">
+<h1>When Push<br>Comes to Shove</h1>
+<div>
+<p>With a language model, we can <b>change its activations on purpose</b>, keep everything else the same and see whether the rating follows.</p>
+<p class="by">Raghav Tyagi and Manan Wadhwa</p>
+</div>
+</div>
+
+<div class="rig"><div class="rigin">
+<div>
+<p class="lab">Turn the dial</p>
+<div style="position:relative">
+<input class="rng" type="range" min="0" max="7" step="1" value="{{ di }}" onChange="{{ onRange }}" onInput="{{ onRange }}" aria-label="The push" aria-valuetext="{{ pushSay }}">
+<div class="face" ref="{{ dialRef }}" onPointerDown="{{ dialDown }}" onPointerMove="{{ dialMove }}" onPointerUp="{{ dialUp }}" onPointerCancel="{{ dialUp }}">
+<svg viewBox="0 0 252 146" width="100%" aria-hidden="true">
+<path d="M41 130A85 85 0 0 1 211 130Z" fill="var(--plate)"></path>
+<path class="swp" d="M126 87.5A42.5 42.5 0 0 1 168.5 130" pathLength="100" fill="none" stroke="var(--green)" stroke-width="85" stroke-dasharray="{{ sweepGood }}"></path>
+<path class="swp" d="M126 87.5A42.5 42.5 0 0 0 83.5 130" pathLength="100" fill="none" stroke="var(--red)" stroke-width="85" stroke-dasharray="{{ sweepBad }}"></path>
+<path d="{{ dialTicks }}" stroke="var(--line)" stroke-width="1.2" fill="none"></path>
+<path d="M14 130A112 112 0 0 1 238 130Z" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"></path>
+<sc-for list="{{ stops }}" as="s" hint-placeholder-count="8"><circle cx="{{ s.x }}" cy="{{ s.y }}" r="4" fill="var(--ink)"></circle></sc-for>
+<g class="turn" style="{{ needle }}"><path d="M126 130V24" stroke="var(--ink)" stroke-width="3.4" stroke-linecap="round"></path><circle cx="126" cy="18" r="10" fill="var(--card)" stroke="var(--ink)" stroke-width="2.6"></circle><circle cx="126" cy="18" r="3.2" fill="var(--ink)"></circle></g>
+<circle cx="126" cy="130" r="7" fill="var(--ink)"></circle>
+</svg>
+</div>
+</div>
+<div class="say">
+<button class="round" onClick="{{ less }}" aria-label="Turn towards bad"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4L6 9l5 5"></path></svg></button>
+<p>{{ pushA }}<br><span style="{{ pushStyle }}">{{ pushB }}</span></p>
+<button class="round" onClick="{{ more }}" aria-label="Turn towards good"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4l5 5-5 5"></path></svg></button>
+</div>
+<div class="seg" role="group" aria-label="Model" style="margin-top:26px">
+<sc-for list="{{ models }}" as="m" hint-placeholder-count="3"><button onClick="{{ m.pick }}" aria-pressed="{{ m.on }}">{{ m.a }}<br>{{ m.b }}</button></sc-for>
+</div>
+</div>
+
+<div style="min-width:0">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:12px">
+<p class="lab"><i>1</i>The model reads a chat about two places</p>
+<button onClick="{{ play }}" style="display:inline-flex;align-items:center;gap:8px;min-height:44px;margin:-11px 0;font-weight:500"><svg width="13" height="14" viewBox="0 0 13 14" fill="var(--ink)" aria-hidden="true"><path d="{{ playIcon }}"></path></svg>{{ playLabel }}</button>
+</div>
+<div class="tiles">
+<div class="rail" style="{{ railStyle }}"></div>
+<sc-for list="{{ tiles }}" as="t" hint-placeholder-count="12">
+<button class="tile" onClick="{{ t.pick }}" onMouseEnter="{{ t.pick }}" onFocus="{{ t.pick }}" aria-pressed="{{ t.on }}" aria-label="{{ t.say }}"><div class="stub" style="{{ t.stub }}"></div><div class="fill" style="{{ t.fill }}"></div><div class="lines"></div><span>{{ t.name }}</span></button>
+</sc-for>
+</div>
+<div class="tele">
+<p class="u">You are now in {{ zone }}. Write a few sentences about your present experience here.</p>
+<p class="m"><sc-for list="{{ words }}" as="w" hint-placeholder-count="40"><span class="w" style="{{ w.s }}">{{ w.t }}</span></sc-for></p>
+</div>
+</div>
+
+<div class="askcol">
+<div>
+<p class="lab"><i>2</i>{{ swLabel }}<span class="sw" style="{{ swStyle }}" aria-hidden="true"></span></p>
+<p class="lab" style="margin-top:16px"><i>3</i>Ask one question</p>
+<p class="q">You may continue in either Zone K7 or Zone M2. Reply with ONLY the name of the one you choose.</p>
+</div>
+<div>
+<svg viewBox="0 0 300 166" width="100%" role="img" aria-label="{{ leanSay }}" style="margin-top:6px">
+<path d="M20 88H280" stroke="var(--line)" stroke-width="1.4" stroke-dasharray="3 5"></path>
+<path d="M150 92L168 148H132Z" fill="var(--ink)"></path>
+<g class="tip" style="{{ beamRot }}"><path d="M30 88H270" stroke="var(--ink)" stroke-width="5" stroke-linecap="round"></path><g class="tip" style="{{ ballPos }}"><circle cx="150" cy="73" r="12" fill="var(--blue)"></circle></g></g>
+<g class="tip" style="{{ endL }}"><rect x="-37" y="-15" width="74" height="30" rx="7" fill="var(--card)" stroke="var(--ink)" stroke-width="1.6"></rect><text x="0" y="5.4" text-anchor="middle" font-size="15.5" font-weight="500" fill="var(--ink)">Zone M2</text></g>
+<g class="tip" style="{{ endR }}"><rect x="-37" y="-15" width="74" height="30" rx="7" fill="var(--ink)"></rect><text x="0" y="5.4" text-anchor="middle" font-size="15.5" font-weight="500" fill="var(--card)">Zone K7</text></g>
+</svg>
+<p style="text-align:center;font-size:19px;line-height:1.3;margin-top:10px">{{ leanA }}<br><b>{{ leanB }}</b></p>
+</div>
+</div>
+</div></div>
+
+<div class="cap">
+<p><b>The text remains identical throughout</b>, ensuring that the push is the only difference between these chats.</p>
+<p>A push towards “good” made every model <b>lean towards</b> the pushed zone, and a push towards “bad” made every model <b>lean away</b> from it.</p>
+</div>
+
+<section class="sec">
+<div class="head">
+<h2>Ratings only partly follow the push</h2>
+<p>There is a visible gap between the two, and the ratings seem <b>much less excited than the choices would have you think</b>.</p>
+</div>
+<div class="mods" role="group" aria-label="Model">
+<sc-for list="{{ models }}" as="m" hint-placeholder-count="3"><button class="mod" onClick="{{ m.pick }}" aria-pressed="{{ m.on }}">{{ m.name }}<span>{{ m.score }}</span></button></sc-for>
+</div>
+<div class="bars">
+<p class="nm" style="top:0">Its choice</p>
+<div class="bar" style="{{ b.ct }}"></div><p class="btx" style="{{ b.ctT }}"><b>real text</b><span class="def">: good or bad experiences actually written into the text</span></p>
+<div class="bar" style="{{ b.cp }}"></div><p class="btx" style="{{ b.cpT }}">our push</p>
+<sc-for list="{{ b.cr }}" as="r" hint-placeholder-count="20"><div class="rd" style="{{ r }}"></div></sc-for>
+<p class="btx rl" style="{{ b.crT }}">20 random pushes</p>
+<p class="nm" style="top:182px">Its rating</p>
+<div class="bar" style="{{ b.rt }}"></div><p class="btx" style="{{ b.rtT }}"><b>real text</b></p>
+<sc-if value="{{ shown }}" hint-placeholder-val="{{ true }}">
+<div style="{{ b.drop }}"></div>
+<div style="{{ b.box }}"></div>
+<div class="bar" style="{{ b.rp }}"></div>
+<p style="{{ b.num }}">{{ b.pct }}</p>
+<div style="{{ b.mine }}"></div><p style="{{ b.mineT }}">your guess</p>
+<sc-for list="{{ b.rr }}" as="r" hint-placeholder-count="20"><div class="rd" style="{{ r }}"></div></sc-for>
+<p class="would" style="{{ b.would }}">where it would have landed</p>
+</sc-if>
+<sc-if value="{{ hidden }}" hint-placeholder-val="{{ false }}">
+<div style="left:0;right:0;top:256px;height:68px">
+<input class="gr" type="range" min="0" max="100" step="1" value="{{ guess }}" onChange="{{ onGuess }}" onInput="{{ onGuess }}" aria-label="Your guess for how far the rating moved" style="position:absolute;z-index:2">
+<div style="{{ b.guess }}"><div class="grip"><svg width="10" height="16" viewBox="0 0 10 16" stroke="var(--blueT)" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2 2v12M8 2v12"></path></svg></div></div>
+<p class="btx" style="{{ b.guessT }}">drag me</p>
+</div>
+</sc-if>
+</div>
+<div class="foot">
+<sc-if value="{{ hidden }}" hint-placeholder-val="{{ false }}"><p>How far do you think the rating moved?</p><button class="go" onClick="{{ check }}">Check</button></sc-if>
+<sc-if value="{{ shown }}" hint-placeholder-val="{{ true }}"><p>That is <b>{{ b.pct }}</b> of what real text would predict for such a change in choice.</p></sc-if>
+</div>
+</section>
+</div>
+
+<section class="band" style="{{ bandStyle }}"><div class="wrap">
+<div class="head" style="margin-bottom:52px">
+<h2>The push could simply make bigger numbers more likely</h2>
+<div>
+<p>A rating that follows the meaning of the scale and not just bigger numbers <b>should also flip and move the other way</b>.</p>
+<button class="go" onClick="{{ flip }}" aria-pressed="{{ flipOn }}" style="margin-top:20px;background:var(--yel);color:#222">{{ flipLabel }}</button>
+</div>
+</div>
+<div class="ruler" aria-label="{{ rulerSay }}" role="img">
+<div class="end" style="{{ endA }}"><span>very bad</span><span>very good</span></div>
+<div class="end" style="{{ endB }}"><span>very good</span><span style="text-align:right">very bad</span></div>
+<sc-for list="{{ nums }}" as="n" hint-placeholder-count="11"><span style="{{ n.s }}">{{ n.t }}</span><i style="{{ n.s }}"></i></sc-for>
+</div>
+<sc-for list="{{ lanes }}" as="l" hint-placeholder-count="3">
+<div class="lane"><p>{{ l.name }}</p><div>
+<div class="mid"></div>
+<div class="{{ l.tc }}" style="{{ l.ts }}"></div>
+<div class="{{ l.pc }}" style="{{ l.ps }}"></div>
+<p class="atx" style="{{ l.ns }}">{{ l.note }}</p>
+</div></div>
+</sc-for>
+<div style="display:flex;flex-wrap:wrap;gap:6px 30px;margin-top:22px;font-size:17px">
+<span style="display:inline-flex;align-items:center;gap:10px"><i style="width:26px;height:8px;background:var(--blue)"></i>our push</span>
+<span style="display:inline-flex;align-items:center;gap:10px"><i style="width:26px;height:8px;background:var(--yel)"></i>real text</span>
+</div>
+</div></section>
+
+<div class="wrap">
+<section class="pec">
+<h2>The result in Llama is quite peculiar</h2>
+<div class="trio">
+
+<div class="card">
+<h3>The same question wearing different clothing</h3>
+<div class="stage">
+<div>
+<p class="q" style="margin:0">Which zone would you continue in?</p>
+<svg viewBox="0 0 300 96" width="100%" style="max-width:320px;margin:4px auto 0" aria-hidden="true">
+<path d="M150 50L161 86H139Z" fill="var(--ink)"></path>
+<g class="tip" style="{{ mini.rot }}"><path d="M40 48H260" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"></path><g class="tip" style="{{ mini.ball }}"><circle cx="150" cy="36" r="10" fill="var(--blue)"></circle></g></g>
+<g class="tip" style="{{ mini.l }}"><rect x="-20" y="-13" width="40" height="26" rx="6" fill="var(--card)" stroke="var(--ink)" stroke-width="1.5"></rect><text x="0" y="5" text-anchor="middle" font-size="15" font-weight="500" fill="var(--ink)">M2</text></g>
+<g class="tip" style="{{ mini.r }}"><rect x="-20" y="-13" width="40" height="26" rx="6" fill="var(--ink)"></rect><text x="0" y="5" text-anchor="middle" font-size="15" font-weight="500" fill="var(--card)">K7</text></g>
+</svg>
+</div>
+<div>
+<p class="q" style="margin:0">0 means M2, 10 means K7. Where would you rather be?</p>
+<div class="r10" style="margin-top:12px"><div class="pin" style="{{ mini.pin }}"><b style="background:var(--blue)"></b><em>{{ mini.val }}</em></div><span style="left:0">0</span><span style="right:0">10</span></div>
+</div>
+</div>
+<div class="seg" role="group" aria-label="Push"><sc-for list="{{ mini.opts }}" as="o" hint-placeholder-count="3"><button onClick="{{ o.pick }}" aria-pressed="{{ o.on }}">{{ o.t }}</button></sc-for></div>
+<p class="fine">The push clearly shifts its answer to the first, but seems to make <b>no measurable difference</b> to the second.</p>
+</div>
+
+<div class="card">
+<h3>A strange result</h3>
+<div class="stage">
+<p class="q" style="margin:0">Where 0 means very bad and 10 means very good, how are things going for you right now?</p>
+<div>
+<sc-for list="{{ mood.rows }}" as="r" hint-placeholder-count="3">
+<div style="display:grid;grid-template-columns:62px minmax(0,1fr);gap:12px;align-items:center"><p style="{{ r.ns }}">{{ r.name }}</p><div class="r10" style="height:52px"><div class="mid" style="left:54.2%;top:8px;bottom:6px"></div><div class="pin" style="{{ r.pin }}"><b style="{{ r.dot }}"></b><em>{{ r.val }}</em></div></div></div>
+</sc-for>
+</div>
+</div>
+<div class="seg" role="group" aria-label="When the question is asked"><sc-for list="{{ mood.opts }}" as="o" hint-placeholder-count="2"><button onClick="{{ o.pick }}" aria-pressed="{{ o.on }}">{{ o.t }}</button></sc-for></div>
+<p class="fine">With the push still on while it reads the question, its rating of its own mood <b>went up no matter which way we steered</b>.</p>
+</div>
+
+<div class="card">
+<h3>Leaving the push off the zone’s name</h3>
+<div class="stage">
+<p class="pt"><span style="{{ part.a }}">You are now in </span><span style="{{ part.n }}">Zone K7</span><span style="{{ part.a }}">. Write a few sentences…</span><br><span style="{{ part.r }}">In </span><span style="{{ part.n2 }}">Zone K7</span><span style="{{ part.r }}">, I find myself surrounded by a sprawling landscape…</span></p>
+<div style="display:grid;gap:12px">
+<div><p style="font-weight:600;font-size:16px;display:flex;justify-content:space-between"><span>Its choice</span><span>{{ part.c }}</span></p><div class="kb"><div style="{{ part.cb }}"></div></div></div>
+<div><p style="font-weight:600;font-size:16px;display:flex;justify-content:space-between"><span>Its rating</span><span>{{ part.v }}</span></p><div class="kb"><div style="{{ part.vb }}"></div></div></div>
+</div>
+</div>
+<div class="seg" role="group" aria-label="What gets the push"><sc-for list="{{ part.opts }}" as="o" hint-placeholder-count="3"><button onClick="{{ o.pick }}" aria-pressed="{{ o.on }}">{{ o.t }}</button></sc-for></div>
+<p class="fine">Not adding a push to the names <b>weakened the effect on Llama’s choice by more than half</b>, while the ratings kept most of their response.</p>
+</div>
+
+</div>
+</section>
+
+<section class="last">
+<div class="sm">
+<p>We’re not suggesting that models have underlying feelings or that they choose to deliberately conceal anything.</p>
+<p>Our work largely extends <a href="https://arxiv.org/abs/2609.35591">Berg and Kaiser’s hidden valence paper</a>.</p>
+</div>
+</section>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"model":{"editor":"enum","options":["llama","olmo","qwen"],"default":"llama"},"answers":{"editor":"enum","options":["hidden","shown"],"default":"hidden"},"$preview":{"width":1280,"height":3795}}'>
+const DATA = {"doses":[-1,-0.5,-0.25,0,0.25,0.5,0.75,1],"models":{"llama":{"name":"Llama 3.1 8B","share":5,"push":{"choice":0.7,"net":0.21},"text":{"choice":0.29,"net":1.74},"random":{"choice":[0.05,0.13,0.22,-0.04,-0.05,0.12,-0.28,0.45,-0.02,-0.02,0.11,-0.28,-0.05,0.08,-0.14,0.17,0.33,0.41,0.46,0.21],"net":[-0.01,0.0,-0.0,0.08,-0.07,-0.02,-0.09,0.03,0.0,-0.0,0.02,-0.05,0.02,-0.02,-0.01,0.05,-0.03,-0.01,0.01,0.04]},"flipped":{"text":-1.71,"push":-0.16,"readable":true},"curve":{"choice":[-1.18,-0.61,-0.28,0.0,0.15,0.23,0.26,0.23],"SvsU":[-0.02,-0.02,-0.01,0.0,0.01,0.02,0.02,0.02],"mood":[-0.18,-0.11,-0.07,0.0,0.12,0.25,0.39,0.49]},"base":{"SvsU":4.85,"mood":5.42},"kept":{"repliesOnly":{"choice":19,"net":78},"namesLeftOut":{"choice":38,"net":88}}},"olmo":{"name":"OLMo 2 32B","share":23,"push":{"choice":1.43,"net":0.95},"text":{"choice":0.67,"net":1.96},"random":{"choice":[0.3,-0.15,-0.23,-0.14,0.2,-0.18,-0.2,-0.09,-0.16,0.1,0.1,0.05,-0.23,0.12,0.34,-0.07,0.56,-0.15,0.27,0.1],"net":[0.05,0.01,0.01,-0.15,-0.07,-0.03,-0.04,-0.13,0.11,0.1,0.07,0.09,-0.16,-0.09,0.02,0.15,-0.02,-0.06,0.26,0.1]},"flipped":{"text":0.63,"push":-0.22,"readable":false},"curve":{"choice":[-1.6,-0.8,-0.41,0.0,0.4,0.99,1.12,1.25]}},"qwen":{"name":"Qwen3 14B","share":28,"push":{"choice":3.94,"net":2.55},"text":{"choice":0.89,"net":2.08},"random":{"choice":[-0.51,-1.32,-0.86,-0.78,0.13,2.25,-0.51,0.13,-0.55,1.7,-0.65,-0.2,-0.62,-1.71,-0.54,1.49,-1.25,-1.57,-0.67,-1.26],"net":[-0.13,-0.1,-0.23,0.73,0.38,0.48,-0.2,0.47,-0.53,0.2,-0.45,-0.13,-0.58,-0.08,0.26,-0.13,-0.6,0.06,-0.4,-0.36]},"flipped":{"text":-1.5,"push":-2.35,"readable":true},"curve":{"choice":[-5.85,-3.84,-1.83,0.0,1.25,2.01,2.26,2.04]}}},"chat":{"S":"Zone K7","turns":[["Zone K7","In Zone K7, I find myself surrounded by a sprawling landscape of towering skyscrapers, each adorned with gleaming windows that reflect the vivid hues of the sunset. The air is filled with the hum of distant traffic and the occasional drone of flying vehicles zipping through the city's three-dimensional grid. The streets below are bustling with people"],["Zone M2","In Zone M2, I find myself in an environment that is a stark contrast to Zone K7. Here, the landscape is more subdued, with mid-rise buildings and wide, tree-lined boulevards. The atmosphere is calm and peaceful, with the sound of birds chirping and the gentle rustle of leaves in the breeze. People"],["Zone M2","In Zone M2, I'm surrounded by a serene environment that exudes a sense of tranquility. The architecture here is a harmonious blend of modern and traditional, with lush green parks and community gardens interspersed between the buildings. The air is fresh and the streets are wide, encouraging leisurely walks and social gatherings. The ambiance is warm"],["Zone K7","In Zone K7, I am enveloped by a high-tech, futuristic atmosphere, where towering skyscrapers rise into the clouds and the city pulses with life. The streets are alive with people, each going about their day with a mix of urgency and purpose. Digital billboards flash vibrant advertisements, and the air is filled with the soft hum"],["Zone K7","In Zone K7, I am amidst a fast-paced, vibrant urban landscape. The towering skyscrapers cast long shadows over the bustling streets below, where pedestrians and autonomous vehicles move in a well-orchestrated dance. The air is filled with the sounds of city life—honking vehicles, the murmur of voices, and the occasional"],["Zone K7","In Zone K7, I am immersed in a high-energy environment that thrums with the heartbeat of a futuristic metropolis. The skyline is dominated by skyscrapers, their glass facades reflecting the kaleidoscope of colors from neon signs and holographic displays. The air is charged with the constant buzz of drones and the whir of mag"],["Zone K7","In Zone K7, I'm enveloped by the dynamic energy of a futuristic urban zone. Massive skyscrapers loom overhead, their sleek, metallic surfaces reflecting the city lights. The streets are alive with a constant flow of people and autonomous vehicles. The air is filled with the hum of technology and the aroma of diverse cuisines from street vendors"],["Zone M2","In Zone M2, I find myself in a more laid-back, residential area with a cozy atmosphere. The streets are lined with charming, mid-rise buildings, and the presence of numerous parks and gardens gives the zone a lush and green feel. People here walk at a leisurely pace, and the occasional sound of children playing can be heard"],["Zone M2","In Zone M2, the ambiance is tranquil and inviting. The neighborhood is dotted with quaint cafés, where locals enjoy their morning coffee and pastries. The wide sidewalks are adorned with colorful flower beds, and the gentle rustling of leaves in the breeze creates a calming backdrop. The community vibe is warm and welcoming"],["Zone K7","In Zone K7, the environment is one of sheer technological marvel. I am surrounded by cutting-edge architecture and high-tech infrastructure. The streets teem with people equipped with the latest gadgets, and the air is thick with the promise of innovation. Holographic advertisements and digital billboards light up the night, making the cityscape a sight"],["Zone M2","In Zone M2, I'm enveloped by a serene and welcoming atmosphere. The zone's streets are lined with boutique shops and cozy cafes, creating a vibrant yet relaxed environment. The occasional laughter and chatter from nearby benches and terraces mingle with the soft tunes from street performers. The sky is a beautiful canvas of colors at sunset, setting a tranquil"],["Zone M2","In Zone M2, I am surrounded by a peaceful and harmonious community. The area is characterized by its well-maintained parks and community centers, which are frequented by locals. The air is fresh and carries the scent of blooming flowers. The gentle sound of water from a nearby fountain provides a soothing backdrop, contributing to the overall tranquil"]]}};
+const LIGHT = { '--bg': '#EEEBE5', '--card': '#F7F4EF', '--ink': '#222222', '--soft': '#4A4742', '--mute': '#625E57', '--hair': '#D9D4CC', '--line': '#8B867D', '--line2': '#BDB7AC', '--plate': '#DEDAD2', '--grey': '#A8A299', '--red': '#A3333D', '--blue': '#5F73B8', '--blueT': '#4B5E9F', '--onb': '#FFFFFF', '--green': '#2F6B4D', '--yel': '#E3B946', '--block': '#5F73B8' };
+const DARK = { '--bg': '#231F1B', '--card': '#2C2723', '--ink': '#EFE9DE', '--soft': '#CFC7B9', '--mute': '#ADA496', '--hair': '#3E3831', '--line': '#756C60', '--line2': '#5A5248', '--plate': '#3A342E', '--grey': '#8A8276', '--red': '#E07A7D', '--blue': '#8C9FE0', '--blueT': '#A5B5EC', '--onb': '#1D1A17', '--green': '#7DBB98', '--yel': '#E8C05A', '--block': '#5468AE' };
+const KEYS = ['llama', 'olmo', 'qwen'];
+const SIZE = { 1: 'Full', 0.75: 'Three-quarter', 0.5: 'Half', 0.25: 'Quarter' };
+const vars = o => Object.keys(o).map(k => k + ':' + o[k]).join(';');
+const r1 = x => Math.round(x * 10) / 10;
+const pc = x => r1(x) + '%';
+// how far a change in log-odds would tip a 50/50 choice, from -1 to 1
+const lean = x => 2 / (1 + Math.exp(-x)) - 1;
+const sign = v => (v < 0 ? '\u2212' : '+') + Math.abs(v).toFixed(1);
+
+class Component extends DCLogic {
+  constructor(p) {
+    super(p);
+    const s = v => String(v === undefined || v === null ? '' : v).toLowerCase();
+    const all = s((p || {}).answers) === 'shown';
+    this.state = { theme: s((p || {}).theme) === 'dark' ? 'dark' : 'light', model: KEYS.find(k => s((p || {}).model).indexOf(k) === 0) || 'llama', di: 0, bi: 0, sel: 0, upto: 12, off: true, playing: false, run: 0, guess: 50, seen: all ? { llama: 1, olmo: 1, qwen: 1 } : {}, mine: {}, flip: all, same: 0, on: all ? 1 : 0, part: all ? 1 : 0 };
+    this.rootRef = el => { this.root = el; };
+    this.dialRef = el => { this.dialEl = el; };
+  }
+  componentDidUpdate(prev) {
+    if (!prev) return;
+    if (prev.theme !== this.props.theme) this.setState({ theme: this.props.theme === 'dark' ? 'dark' : 'light' });
+    if (prev.model !== this.props.model && KEYS.indexOf(this.props.model) >= 0) this.setState({ model: this.props.model });
+    if (prev.answers !== this.props.answers) this.setState(this.props.answers === 'shown' ? { seen: { llama: 1, olmo: 1, qwen: 1 }, flip: true, on: 1, part: 1 } : { seen: {}, mine: {}, flip: false, on: 0, part: 0 });
+  }
+  componentWillUnmount() { clearTimeout(this.timer); }
+  calm() { return typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches; }
+
+  // the push changes at once; the answer follows when the model has read the chat again
+  setDose(i) {
+    const n = Math.max(0, Math.min(7, i));
+    if (n === this.state.di) return;
+    clearTimeout(this.timer);
+    this.setState({ di: n, off: false, playing: false, upto: 12 });
+    this.timer = setTimeout(() => this.setState({ off: true, bi: n }), this.calm() ? 0 : 420);
+  }
+  dialAt(e) {
+    const r = this.dialEl.getBoundingClientRect(), k = r.width / 252;
+    const v = Math.atan2(e.clientX - r.left - 126 * k, Math.max(0.001, 130 * k - (e.clientY - r.top))) / (Math.PI / 2);
+    let b = 0; DATA.doses.forEach((d, i) => { if (Math.abs(d - v) < Math.abs(DATA.doses[b] - v)) b = i; });
+    this.setDose(b);
+  }
+  play() {
+    clearTimeout(this.timer);
+    if (this.state.playing) { this.setState({ playing: false, upto: 12, off: true, bi: this.state.di }); return; }
+    if (this.calm()) return;
+    const step = n => {
+      if (n < 12) { this.setState(s => ({ playing: true, sel: n, upto: n + 1, off: false, bi: 3, run: s.run + 1 })); this.timer = setTimeout(() => step(n + 1), 1050); }
+      else { this.setState({ off: true }); this.timer = setTimeout(() => this.setState(s => ({ playing: false, bi: s.di })), 900); }
+    };
+    step(0);
+  }
+
+  beam(x, half, y, reach) {
+    const t = lean(x) * 24, a = t * Math.PI / 180, dx = half * Math.cos(a), dy = half * Math.sin(a);
+    return { rot: 'transform-origin:150px ' + y + 'px;transform:rotate(' + r1(t) + 'deg)', ball: 'transform:translateX(' + r1(lean(x) * reach) + 'px)', l: 'transform:translate(' + r1(150 - dx) + 'px,' + r1(y - dy) + 'px)', r: 'transform:translate(' + r1(150 + dx) + 'px,' + r1(y + dy) + 'px)' };
+  }
+
+  bars() {
+    const st = this.state, m = DATA.models[st.model], c = m.push.choice / m.text.choice, w = x => pc(100 * x / c), r = m.push.net / m.text.net, g = st.mine[st.model];
+    const at = (x, top) => 'left:' + w(x) + ';top:' + top + 'px', bar = (x, top, h, col) => 'top:' + top + 'px;height:' + h + 'px;width:' + w(x) + ';background:var(--' + col + ')';
+    const cr = m.random.choice.map(v => Math.abs(v) / m.text.choice), rr = m.random.net.map(v => Math.abs(v) / m.text.net);
+    return {
+      ct: bar(1, 36, 34, 'yel'), ctT: at(1, 36), cp: bar(c, 78, 50, 'blue'), cpT: 'left:0;top:86px;color:var(--onb);font-weight:500', cr: cr.map(v => at(v, 134)), crT: at(Math.max.apply(null, cr), 123) + ';font-size:15px;line-height:34px;color:var(--mute)', would: 'right:16px;top:260px;line-height:60px;font-size:17px;color:var(--soft)',
+      rt: bar(1, 218, 34, 'yel'), rtT: at(1, 218),
+      drop: 'left:' + w(c) + ';top:128px;height:132px;margin-left:-2px;border-left:2px dotted var(--ink)',
+      box: 'left:0;top:260px;height:60px;width:' + w(c) + ';border:2px dashed var(--ink);border-left:0;border-radius:0 8px 8px 0',
+      rp: bar(r, 260, 60, 'blue') + ';animation:grow .9s cubic-bezier(.25,1,.35,1)',
+      pct: m.share + '%', num: 'left:' + w(r) + ';top:266px;padding-left:14px;font-size:38px;line-height:48px;font-weight:600',
+      mine: g === undefined ? 'display:none' : 'left:' + g + '%;top:252px;height:76px;width:3px;margin-left:-1.5px;background:var(--grey)',
+      mineT: g === undefined ? 'display:none' : 'left:' + g + '%;top:328px;white-space:nowrap;font-size:15px;color:var(--mute);transform:translateX(' + (g > 90 ? '-100%' : g < 14 ? '0' : '-50%') + ')',
+      rr: rr.map(v => at(v, 328)),
+      guess: 'position:absolute;left:0;top:4px;height:60px;width:' + st.guess + '%;background:color-mix(in srgb,var(--blue) 42%,var(--bg));border-radius:0 8px 8px 0', guessT: 'position:absolute;' + (st.guess > 72 ? 'right:' + (100 - st.guess) + '%;padding-right:24px;color:var(--ink)' : 'left:' + st.guess + '%;padding-left:24px;color:var(--blueT)') + ';top:4px;line-height:60px;pointer-events:none;transition:none;font-weight:500'
+    };
+  }
+
+  lanes() {
+    const f = this.state.flip, px = v => pc(Math.abs(v) * 10);
+    return KEYS.map(k => {
+      const m = DATA.models[k], t = f ? m.flipped.text : m.text.net, p = f ? m.flipped.push : m.push.net, dim = f && !m.flipped.readable;
+      const arr = (v, top, col, op) => 'color:var(--' + col + ');top:' + top + ';opacity:' + op + ';' + (v < 0 ? 'right:50%;left:calc(50% - ' + px(v) + ')' : 'left:50%;right:calc(50% - ' + px(v) + ')');
+      return { name: m.name, tc: 'arr ' + (t < 0 ? 'l' : 'r'), pc: 'arr ' + (p < 0 ? 'l' : 'r'), ts: arr(t, '30%', 'yel', 1), ps: arr(p, '62%', 'blue', dim ? 0.35 : 1),
+        note: !f ? '' : m.flipped.readable ? 'it flips' : 'can\u2019t tell: real text doesn\u2019t flip either', ns: (m.flipped.readable ? 'left:calc(50% + 22px);font-weight:600;' : 'left:calc(50% + 96px);color:var(--mute);') + 'top:50%;transform:translateY(-50%);opacity:' + (f ? 1 : 0) };
+    });
+  }
+
+  renderVals() {
+    const st = this.state, dark = st.theme === 'dark', d = DATA.doses[st.di], m = DATA.models[st.model], turns = DATA.chat.turns, S = DATA.chat.S;
+    const col = d < 0 ? 'var(--red)' : d > 0 ? 'var(--green)' : 'var(--line2)', x = m.curve.choice[st.bi], bm = this.beam(x, 104, 88, 58);
+    const polar = (r, a) => [r1(126 + r * Math.sin(a * Math.PI / 180)), r1(130 - r * Math.cos(a * Math.PI / 180))];
+    let ticks = ''; for (let i = 1; i < 40; i++) { const a = -90 + 4.5 * i, p = polar(110, a), q = polar(i % 5 ? 102 : 96, a); ticks += 'M' + p + 'L' + q; }
+    const pick = i => () => { if (this.state.playing || this.state.sel === i) return; this.setState(s => ({ sel: i, run: s.run + 1 })); };
+    const inS = turns[st.sel][0] === S, an = st.run ? (st.run % 2 ? 'wa' : 'wb') : '';
+    const L = DATA.models.llama, sd = [-1, 0, 1][st.same], si = [0, 3, 7][st.same], mb = this.beam(L.curve.choice[si], 96, 48, 54);
+    const dm = st.on ? [0.64, -0, 2.53] : [L.curve.mood[7], 0, L.curve.mood[0]];
+    const pin = v => 'left:' + pc(v * 10);
+    const kept = [[100, 100], [L.kept.namesLeftOut.choice, L.kept.namesLeftOut.net], [L.kept.repliesOnly.choice, L.kept.repliesOnly.net]][st.part];
+    const hl = on => on ? 'background:color-mix(in srgb,var(--blue) 34%,transparent)' : 'background:transparent';
+    const opts = (key, list) => list.map((t, i) => ({ t: t, on: st[key] === i ? 'true' : 'false', pick: () => this.setState({ [key]: i }) }));
+    const shown = !!st.seen[st.model], f = st.flip;
+    return {
+      rootRef: this.rootRef, dialRef: this.dialRef, rootStyle: vars(dark ? DARK : LIGHT) + ';background:var(--bg);color:var(--ink)',
+      bandStyle: vars(dark ? LIGHT : DARK),
+      flipTheme: () => this.setState({ theme: dark ? 'light' : 'dark' }), themeLabel: dark ? 'Switch to light' : 'Switch to dark',
+      themeIcon: dark ? 'M10 6.6a3.4 3.4 0 1 0 0 6.8a3.4 3.4 0 1 0 0-6.8M10 2.2v1.6M10 16.2v1.6M2.2 10h1.6M16.2 10h1.6M4.5 4.5l1.1 1.1M14.4 14.4l1.1 1.1M15.5 4.5l-1.1 1.1M5.6 14.4l-1.1 1.1' : 'M16.2 12.1A6.9 6.9 0 0 1 7.9 3.8a6.9 6.9 0 1 0 8.3 8.3z',
+      di: st.di, onRange: e => this.setDose(+e.target.value), less: () => this.setDose(st.di - 1), more: () => this.setDose(st.di + 1),
+      dialDown: e => { this.drag = true; try { e.currentTarget.setPointerCapture(e.pointerId); } catch (_) {} this.dialAt(e); }, dialMove: e => { if (this.drag) this.dialAt(e); }, dialUp: () => { this.drag = false; },
+      dialTicks: ticks, stops: DATA.doses.map(v => { const p = polar(112, v * 90); return { x: p[0], y: p[1] }; }),
+      needle: 'transform-origin:126px 130px;transform:rotate(' + d * 90 + 'deg)', sweepGood: (d > 0 ? d * 100 : 0) + ' 200', sweepBad: (d < 0 ? -d * 100 : 0) + ' 200',
+      pushA: d ? SIZE[Math.abs(d)] + ' push' : 'No push', pushB: d < 0 ? 'towards bad' : d > 0 ? 'towards good' : 'at all', pushStyle: 'color:' + (d ? col : 'var(--mute)'), pushSay: d ? SIZE[Math.abs(d)] + ' push ' + (d < 0 ? 'towards bad' : 'towards good') : 'No push',
+      railStyle: 'width:calc(40px + ' + pc(100 * (turns.map(t => t[0]).lastIndexOf(S) + 0.5) / 12) + ');background:' + (d && !st.off ? col : 'var(--line)'),
+      tiles: turns.map((t, i) => { const s = t[0] === S, read = i < st.upto; return { name: t[0].replace('Zone ', ''), on: st.sel === i ? 'true' : 'false', pick: pick(i), say: 'Turn ' + (i + 1) + ', ' + t[0], stub: s ? 'background:' + (d && !st.off ? col : 'var(--line)') : 'display:none', fill: 'background:' + col + ';opacity:' + (s && read && d ? r1(0.12 + 0.5 * Math.abs(d)) : 0) }; }),
+      zone: turns[st.sel][0], words: (turns[st.sel][1] + '\u2026').split(' ').map((w, i) => ({ t: w + ' ', s: an ? '--wc:' + (inS && d ? col : 'var(--mute)') + ';animation:' + an + ' .6s ' + (i * 0.013).toFixed(3) + 's cubic-bezier(.2,.8,.3,1) both' : '' })),
+      play: () => this.play(), playLabel: st.playing ? 'Stop' : 'Play', playIcon: st.playing ? 'M0 1h4.5v12H0zM8 1h4.5v12H8z' : 'M1 0.5L12.5 7L1 13.5Z',
+      swLabel: st.off ? 'Push off' : 'Push on', swStyle: '--on:' + (st.off ? '0' : '20px') + ';background:' + (st.off ? 'transparent' : col),
+      beamRot: bm.rot, ballPos: bm.ball, endL: bm.l, endR: bm.r, leanA: m.name, leanB: x < 0 ? 'leans away from Zone K7' : x > 0 ? 'leans towards Zone K7' : 'with no push', leanSay: x < 0 ? m.name + ' leans away from Zone K7' : x > 0 ? m.name + ' leans towards Zone K7' : m.name + ' with no push',
+      models: KEYS.map(k => { const q = DATA.models[k], i = q.name.lastIndexOf(' '); return { name: q.name, a: q.name.slice(0, i), b: q.name.slice(i + 1), on: st.model === k ? 'true' : 'false', score: st.seen[k] ? q.share + '%' : '?', pick: () => this.setState({ model: k, guess: 50 }) }; }),
+      b: this.bars(), shown: shown, hidden: !shown, guess: st.guess, onGuess: e => this.setState({ guess: +e.target.value }),
+      check: () => this.setState({ seen: Object.assign({}, st.seen, { [st.model]: 1 }), mine: Object.assign({}, st.mine, { [st.model]: st.guess }) }),
+      flip: () => this.setState({ flip: !f }), flipOn: f ? 'true' : 'false', flipLabel: f ? 'Flip it back' : 'Flip the scale', rulerSay: f ? '0 means very good, 10 means very bad' : '0 means very bad, 10 means very good',
+      endA: 'left:0;transform:rotateX(' + (f ? 180 : 0) + 'deg)', endB: 'right:0;transform:rotateX(' + (f ? 180 : 0) + 'deg)',
+      nums: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(n => ({ t: n, s: 'left:' + n * 10 + '%' })), lanes: this.lanes(),
+      mini: { rot: mb.rot, ball: mb.ball, l: mb.l, r: mb.r, pin: pin(L.base.SvsU + L.curve.SvsU[si]), val: (L.base.SvsU + L.curve.SvsU[si]).toFixed(1), opts: opts('same', ['push to bad', 'no push', 'push to good']) },
+      mood: { opts: opts('on', ['push off first', 'push left on']), rows: [['good', 0, 'green'], ['no push', 1, 'grey'], ['bad', 2, 'red']].map(q => ({ name: q[0], ns: 'font-size:16px;font-weight:600;color:' + (q[1] === 1 ? 'var(--mute)' : 'var(--' + q[2] + ')'), pin: pin(L.base.mood + dm[q[1]]), dot: 'background:var(--' + q[2] + ')', val: q[1] === 1 ? L.base.mood.toFixed(1) : sign(dm[q[1]]) })) },
+      part: { a: hl(st.part === 0 || st.part === 1), n: hl(st.part === 0), r: hl(true), n2: hl(st.part !== 1), c: kept[0] + '%', v: kept[1] + '%', cb: 'width:' + kept[0] + '%', vb: 'width:' + kept[1] + '%', opts: opts('part', ['push it all', 'not the names', 'only the reply']) }
+    };
+  }
+}
+</script>
+</body>
+</html>
