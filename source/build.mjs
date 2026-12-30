@@ -66,7 +66,7 @@ const W = [200, 300, 400, 500, 600];
 W.forEach(w => copyFileSync(`node_modules/@fontsource/fira-sans/files/fira-sans-latin-${w}-normal.woff2`, `${out}/fonts/fira-sans-${w}.woff2`));
 copyFileSync('node_modules/@fontsource/fira-sans/LICENSE', out + '/fonts/LICENSE-FiraSans.txt');
 const faces = W.map(w => `@font-face{font-family:'Fira Sans';font-weight:${w};font-display:swap;src:url(fonts/fira-sans-${w}.woff2) format('woff2')}`).join('\n');
-const url = 'https://dial-scales.github.io/', title = 'When Push Comes to Shove';
+const url = 'https://raghavtyagii.github.io/dial-scales/', title = 'When Push Comes to Shove';
 const about = 'With a language model, we can change its activations on purpose, keep everything else the same and see whether the rating follows.';
 const v = Date.now().toString(36);
 writeFileSync(out + '/index.html', `<!doctype html>
